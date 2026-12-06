@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: nabd-pet
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    envVars:
+      - key: ADMIN_PASSCODE
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SITE_URL
+        sync: false
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: nabd-data
+      mountPath: /data
+      sizeGB: 1
